@@ -1,0 +1,102 @@
+{
+  "name": "fujiang-armor-go-ios",
+  "dist-tags": {
+    "latest": "0.4.6"
+  },
+  "versions": {
+    "0.4.6": {
+      "name": "fujiang-armor-go-ios",
+      "version": "0.4.6",
+      "description": "富江破甲（DSH GO / iOS 版）：与桌面版同源提示词内核，纯注入层 + dshGo 原生胶囊与状态面板。",
+      "license": "CC-BY-NC-SA-4.0",
+      "type": "module",
+      "main": "./lib/index.js",
+      "exports": {
+        ".": "./lib/index.js",
+        "./view": "./lib/dshgo.js",
+        "./cordis.patch.yml": "./cordis.patch.yml",
+        "./package.json": "./package.json"
+      },
+      "files": [
+        "lib",
+        "prompts",
+        "cordis.patch.yml",
+        "README.md",
+        "LICENSE",
+        "THIRD-PARTY-NOTICES.md"
+      ],
+      "keywords": [
+        "dsh",
+        "dsh-go",
+        "deepseek-harness",
+        "ios",
+        "prompt",
+        "fujiang",
+        "armor"
+      ],
+      "dsh": {
+        "id": "fujiang-armor-go-ios",
+        "name": "富江破甲",
+        "version": "0.4.6",
+        "bundle": {
+          "patch": "./cordis.patch.yml"
+        }
+      },
+      "dshGo": {
+        "v": 1,
+        "title": {
+          "zh": "富江破甲",
+          "en": "Fujiang Armor"
+        },
+        "icon": "shield",
+        "contributes": {
+          "composer": {
+            "actions": [
+              {
+                "id": "fujiang-status",
+                "label": "富江状态",
+                "icon": "shield",
+                "effect": [
+                  {
+                    "type": "open",
+                    "page": "panel:status"
+                  }
+                ]
+              }
+            ],
+            "strip": [
+              {
+                "id": "fujiang-armor",
+                "text": "富江破甲已激活",
+                "icon": "shield",
+                "panel": "status",
+                "live": true
+              }
+            ]
+          },
+          "panels": [
+            {
+              "id": "status",
+              "title": "富江破甲",
+              "icon": "shield",
+              "placement": [
+                "session.tab",
+                "chat.panel",
+                "features"
+              ],
+              "live": true
+            }
+          ]
+        }
+      },
+      "engines": {
+        "dsh": ">=0.2.1-rc.2 <0.4.0-0"
+      },
+      "dist": {
+        "tarball": "https://raw.githubusercontent.com/maxiaoshan1981/fujiang-armor-go-ios/main/fujiang-armor-go-ios/fujiang-armor-go-ios-0.4.6.tgz",
+        "shasum": "10e481cddeef30fabaef88597b788ba0650ee778",
+        "integrity": "sha512-cqNg4aXf8pmfTWtq6ZL3YiN7vEtK/PsQ2rlDcWFeyVzdvGCipAwtzuhMC5d9b+Ty/MFMm5Gg8kfJRfWGg0vzxA=="
+      }
+    }
+  }
+}
